@@ -43,50 +43,140 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 85% 10%, rgba(15, 76, 129, 0.09), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(245, 158, 11, 0.08), transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%230f4c81' stroke-opacity='0.065' stroke-width='1.3'%3E%3Cpath d='M0 55 H220 M0 110 H220 M0 165 H220 M55 0 V220 M110 0 V220 M165 0 V220' stroke-dasharray='3 5'/%3E%3Cpolygon points='35,45 70,45 52,16'/%3E%3Ccircle cx='165' cy='52' r='18'/%3E%3Cpath d='M25 170 Q55 125 85 170'/%3E%3C/g%3E%3Cg fill='%230f4c81' fill-opacity='0.085' font-family='serif' font-size='22' font-weight='bold'%3E%3Ctext x='104' y='44'%3E%CF%80%3C/text%3E%3Ctext x='152' y='132'%3E%E2%88%91%3C/text%3E%3Ctext x='36' y='118'%3E%E2%88%9Ax%3C/text%3E%3Ctext x='145' y='192'%3E%E2%88%AB%3C/text%3E%3C/g%3E%3C/svg%3E");
+      background-attachment: fixed;
       color: var(--text);
       min-height: 100vh;
-      transition: background 0.25s, color 0.25s;
+      transition: background-color 0.25s, color 0.25s;
       line-height: 1.6;
     }
+    html.dark body {
+      background-image:
+        radial-gradient(circle at 85% 10%, rgba(96, 165, 250, 0.10), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(251, 191, 36, 0.07), transparent 40%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%2360a5fa' stroke-opacity='0.07' stroke-width='1.3'%3E%3Cpath d='M0 55 H220 M0 110 H220 M0 165 H220 M55 0 V220 M110 0 V220 M165 0 V220' stroke-dasharray='3 5'/%3E%3Cpolygon points='35,45 70,45 52,16'/%3E%3Ccircle cx='165' cy='52' r='18'/%3E%3Cpath d='M25 170 Q55 125 85 170'/%3E%3C/g%3E%3Cg fill='%2360a5fa' fill-opacity='0.09' font-family='serif' font-size='22' font-weight='bold'%3E%3Ctext x='104' y='44'%3E%CF%80%3C/text%3E%3Ctext x='152' y='132'%3E%E2%88%91%3C/text%3E%3Ctext x='36' y='118'%3E%E2%88%9Ax%3C/text%3E%3Ctext x='145' y='192'%3E%E2%88%AB%3C/text%3E%3C/g%3E%3C/svg%3E");
+    }
 
-    /* Login Screen */
+    /* Login Screen (Split Card with Academy Side Banner) */
     .login-wrap {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: radial-gradient(circle at top right, var(--primary-soft), transparent 55%),
-                  radial-gradient(circle at bottom left, var(--accent-soft), transparent 50%),
-                  var(--bg);
+      background:
+        radial-gradient(circle at top right, var(--primary-soft), transparent 55%),
+        radial-gradient(circle at bottom left, var(--accent-soft), transparent 50%);
     }
     .login-card {
       width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 36px 28px;
-      box-shadow: var(--shadow);
-      text-align: center;
+      max-width: 880px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 76, 129, 0.16);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
     }
-    .brand-icon {
-      width: 76px;
-      height: 76px;
-      margin: 0 auto 18px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #0f4c81, #1d6fa5);
-      color: #fbbf24;
+    html.dark .login-card {
+      background: rgba(19, 28, 41, 0.92);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .login-side {
+      background: linear-gradient(155deg, #092d4f 0%, #0f4c81 55%, #1a6bb3 100%);
+      color: #fff;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-side::after {
+      content: 'π   ∑   √x   ∫';
+      position: absolute;
+      bottom: 12px;
+      font-family: serif;
+      font-size: 2.2rem;
+      letter-spacing: 14px;
+      color: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .academy-crest {
+      width: 124px;
+      height: 124px;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+    }
+    .login-side h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .login-side p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 20px;
+      max-width: 260px;
+    }
+    .side-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 240px;
+    }
+    .side-badge {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
-      font-weight: 800;
-      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.25);
+      gap: 8px;
     }
-    .login-card h1 { font-size: 1.55rem; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
-    .login-card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+    .login-form-pane {
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-form-pane h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .login-form-pane .form-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .login-two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 768px) {
+      .login-card { grid-template-columns: 1fr; max-width: 450px; }
+      .login-side { padding: 24px 20px; }
+      .academy-crest { width: 88px; height: 88px; margin-bottom: 10px; }
+      .side-badges { display: none; }
+      .login-form-pane { padding: 24px 20px; }
+      .login-two-cols { grid-template-columns: 1fr; }
+    }
     .input-group { position: relative; margin-bottom: 12px; text-align: right; }
     .input-group label {
       display: block;
@@ -195,17 +285,32 @@
     /* Hero */
     .container { max-width: 1220px; margin: 0 auto; padding: 14px 20px 60px; }
     .hero {
-      background: linear-gradient(135deg, #0f4c81 0%, #1665a8 65%, #1d7bc4 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b3963 0%, #0f4c81 55%, #1a6bb3 100%);
       color: #fff;
-      border-radius: 18px;
-      padding: 14px 20px;
+      border-radius: 20px;
+      padding: 16px 22px;
       margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      box-shadow: 0 10px 24px rgba(15, 76, 129, 0.18);
+      box-shadow: 0 12px 28px rgba(15, 76, 129, 0.22);
+    }
+    .hero::before {
+      content: 'π   ∑   √x   △   ∫   ∞';
+      position: absolute;
+      left: 24px;
+      top: -8px;
+      font-family: serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      letter-spacing: 16px;
+      color: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      white-space: nowrap;
     }
     .hero h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 2px; }
     .hero p { opacity: 0.9; font-size: 0.85rem; max-width: 520px; }
@@ -223,8 +328,9 @@
 
     /* Compact Inline Controls */
     .controls-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
       border-radius: 18px;
       padding: 12px 14px;
       margin-bottom: 20px;
@@ -233,6 +339,7 @@
       flex-direction: column;
       gap: 10px;
     }
+    html.dark .controls-panel { background: rgba(19, 28, 41, 0.88); }
     .compact-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -692,38 +799,60 @@
   <!-- Login View -->
   <section id="loginView" class="login-wrap">
     <div class="login-card">
-      <div class="brand-icon">&pi;</div>
-      <h1>أكاديمية المنقذ في الرياضيات</h1>
-      <p>اختر الترم والمرحلة والصف ثم أدخل كود الدخول للوصول إلى الدروس</p>
-      <div id="loginError" class="error-box"></div>
-      <div class="login-selectors">
-        <div class="input-group" style="margin-bottom: 0;">
-          <label for="loginTermSelect">1. الترم الدراسي</label>
-          <select id="loginTermSelect" disabled>
-            <option value="">جاري تحميل البيانات...</option>
-          </select>
+      <!-- Side Academy Crest & Visual Showcase -->
+      <aside class="login-side">
+        <svg class="academy-crest" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="70" cy="70" r="64" fill="rgba(255,255,255,0.08)" stroke="rgba(251,191,36,0.45)" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M70 16L116 34V68C116 97 96 118 70 126C44 118 24 97 24 68V34L70 16Z" fill="rgba(255,255,255,0.14)" stroke="#FFFFFF" stroke-width="2.5"/>
+          <path d="M40 84C48 79 59 79 70 84C81 79 92 79 100 84V100C92 95 81 95 70 100C59 95 48 95 40 100V84Z" fill="#FFFFFF" opacity="0.92"/>
+          <path d="M51 48H89V56H77V78H69V56H61V78H53V56H51V48Z" fill="#FBBF24"/>
+          <polygon points="70,25 76,37 64,37" fill="#FBBF24"/>
+        </svg>
+        <h2>أكاديمية المنقذ في الرياضيات</h2>
+        <p>منصتك الذكية لفهم الرياضيات ببساطة وتفوق</p>
+        <div class="side-badges">
+          <div class="side-badge"><span>🎥</span><span>شروحات فيديو مبسطة</span></div>
+          <div class="side-badge"><span>📚</span><span>مراجعات وتقييمات شاملة</span></div>
+          <div class="side-badge"><span>📋</span><span>تمارين واختبارات تفاعلية</span></div>
         </div>
-        <div class="input-group" style="margin-bottom: 0;">
-          <label for="loginStageSelect">2. المرحلة الدراسية</label>
-          <select id="loginStageSelect" disabled>
-            <option value="">-- اختر المرحلة --</option>
-          </select>
+      </aside>
+
+      <!-- Organized Login Form -->
+      <div class="login-form-pane">
+        <h1>تسجيل دخول الطالب</h1>
+        <p class="form-sub">حدد بياناتك الدراسية وأدخل كود الدخول للمتابعة</p>
+        <div id="loginError" class="error-box"></div>
+        <div class="login-selectors">
+          <div class="input-group" style="margin-bottom: 0;">
+            <label for="loginTermSelect">📅 1. الترم الدراسي</label>
+            <select id="loginTermSelect" disabled>
+              <option value="">جاري تحميل البيانات...</option>
+            </select>
+          </div>
+          <div class="login-two-cols">
+            <div class="input-group" style="margin-bottom: 0;">
+              <label for="loginStageSelect">🏫 2. المرحلة</label>
+              <select id="loginStageSelect" disabled>
+                <option value="">-- اختر المرحلة --</option>
+              </select>
+            </div>
+            <div class="input-group" style="margin-bottom: 0;">
+              <label for="loginGradeSelect">🎓 3. الصف</label>
+              <select id="loginGradeSelect" disabled>
+                <option value="">-- اختر الصف --</option>
+              </select>
+            </div>
+          </div>
         </div>
-        <div class="input-group" style="margin-bottom: 0;">
-          <label for="loginGradeSelect">3. الصف الدراسي</label>
-          <select id="loginGradeSelect" disabled>
-            <option value="">-- اختر الصف --</option>
-          </select>
+        <div class="input-group">
+          <label for="codeInput">🔐 4. كود الدخول</label>
+          <input id="codeInput" type="text" placeholder="أدخل كود الدخول هنا..." autocomplete="off" />
         </div>
+        <button id="loginBtn" class="btn-primary">دخول إلى المنصة</button>
+        <a class="wa-btn login-wa" href="https://wa.me/201003542098" target="_blank" rel="noopener">
+          <span>💬 تواصل واتساب للحصول على الكود</span>
+        </a>
       </div>
-      <div class="input-group">
-        <label for="codeInput">4. كود الدخول</label>
-        <input id="codeInput" type="text" placeholder="أدخل كود الدخول هنا..." autocomplete="off" />
-      </div>
-      <button id="loginBtn" class="btn-primary">دخول إلى المنصة</button>
-      <a class="wa-btn login-wa" href="https://wa.me/201003542098" target="_blank" rel="noopener">
-        <span>💬 تواصل واتساب للحصول على الكود</span>
-      </a>
     </div>
   </section>
 
